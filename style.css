@@ -442,7 +442,7 @@ button:active {
   transform: rotate(-35deg);
 
   animation: shootingStar2 1s linear infinite;
-  animation-delay: 5s;
+  animation-delay: 10s;
 }
 
 /* 3本目 */
@@ -469,7 +469,7 @@ button:active {
 
   18% {
     opacity: 0;
-    transform: translate(-220px, 150px) rotate(-35deg);
+    transform: translate(-120px, 50px) rotate(-35deg);
   }
 
   100% {
@@ -496,7 +496,7 @@ button:active {
 
   100% {
     opacity: 0;
-    transform: translate(-180px, 120px) rotate(-35deg);
+    transform: translate(-100px, 100px) rotate(-35deg);
   }
 }
 
@@ -513,12 +513,12 @@ button:active {
 
   18% {
     opacity: 0;
-    transform: translate(-220px, 150px) rotate(-35deg);
+    transform: translate(-250px, 50px) rotate(-35deg);
   }
 
   100% {
     opacity: 0;
-    transform: translate(-220px, 150px) rotate(-35deg);
+    transform: translate(-200px, 150px) rotate(-35deg);
   }
 }
 
