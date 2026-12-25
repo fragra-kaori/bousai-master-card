@@ -332,3 +332,167 @@ button:active {
   }
 
 }
+
+/* タイトルが光りながら登場 */
+
+.fantasy-title {
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  0% {
+    opacity: 0.75;
+    text-shadow:
+      0 0 5px #00cfff,
+      0 0 10px #005eff;
+  }
+
+  100% {
+    opacity: 1;
+    text-shadow:
+      0 0 15px #ffffff,
+      0 0 30px #00cfff,
+      0 0 45px #005eff;
+  }
+}
+
+/* 星がゆっくり浮かぶ */
+
+.fantasy-screen .celebration {
+  animation: starFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes starFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translateY(-12px);
+    opacity: 1;
+  }
+}
+
+/* ミッションが少し遅れて登場 */
+
+.fantasy-message {
+  animation: missionAppear 1.5s ease-out both;
+  animation-delay: 0.7s;
+}
+
+@keyframes missionAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Screen2：流れ星アニメーション
+========================= */
+
+/* 流れ星の基本設定 */
+.fantasy-screen .shooting-star {
+  position: absolute;
+
+  width: 150px;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    #ffffff
+  );
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 8px #ffffff,
+    0 0 15px #00d9ff;
+
+  opacity: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+/* 1本目 */
+.fantasy-screen .star1 {
+  top: 12%;
+  right: 5%;
+
+  transform: rotate(-35deg);
+
+  animation: shootingStar1 5s linear infinite;
+}
+
+/* 2本目 */
+.fantasy-screen .star2 {
+  top: 30%;
+  right: 15%;
+
+  transform: rotate(-35deg);
+
+  animation: shootingStar2 7s linear infinite;
+  animation-delay: 2.5s;
+}
+
+/* 1本目の動き */
+@keyframes shootingStar1 {
+  0%, 5% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  18% {
+    opacity: 0;
+    transform: translate(-220px, 150px) rotate(-35deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-220px, 150px) rotate(-35deg);
+  }
+}
+
+/* 2本目の動き */
+@keyframes shootingStar2 {
+  0%, 5% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  18% {
+    opacity: 0;
+    transform: translate(-180px, 120px) rotate(-35deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-180px, 120px) rotate(-35deg);
+  }
+}
+
+/* 動きを減らす設定への配慮 */
+@media (prefers-reduced-motion: reduce) {
+  .fantasy-screen .shooting-star {
+    animation: none;
+    display: none;
+  }
+}
