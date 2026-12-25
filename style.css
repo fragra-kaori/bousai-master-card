@@ -431,7 +431,7 @@ button:active {
 
   transform: rotate(-35deg);
 
-  animation: shootingStar1 5s linear infinite;
+  animation: shootingStar1 3s linear infinite;
 }
 
 /* 2本目 */
@@ -441,7 +441,7 @@ button:active {
 
   transform: rotate(-35deg);
 
-  animation: shootingStar2 7s linear infinite;
+  animation: shootingStar2 1s linear infinite;
   animation-delay: 2.5s;
 }
 
