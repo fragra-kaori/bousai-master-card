@@ -402,7 +402,7 @@ button:active {
   position: absolute;
 
   width: 150px;
-  height: 3px;
+  height: 10px;
 
   background: linear-gradient(
     90deg,
@@ -442,7 +442,18 @@ button:active {
   transform: rotate(-35deg);
 
   animation: shootingStar2 1s linear infinite;
-  animation-delay: 2.5s;
+  animation-delay: 5s;
+}
+
+/* 3本目 */
+.fantasy-screen .star2 {
+  top: 20%;
+  right: 10%;
+
+  transform: rotate(-35deg);
+
+  animation: shootingStar2 1s linear infinite;
+  animation-delay: 8s;
 }
 
 /* 1本目の動き */
@@ -486,6 +497,28 @@ button:active {
   100% {
     opacity: 0;
     transform: translate(-180px, 120px) rotate(-35deg);
+  }
+}
+
+/* 3本目の動き */
+@keyframes shootingStar1 {
+  0%, 5% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  18% {
+    opacity: 0;
+    transform: translate(-220px, 150px) rotate(-35deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-220px, 150px) rotate(-35deg);
   }
 }
 
