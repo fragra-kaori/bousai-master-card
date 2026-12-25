@@ -280,8 +280,7 @@ button:active {
   text-align: left;
 
   text-shadow: 1px 2px 4px black;
-  transform: translate(10px, 0px);
-  border-left: 3px solid #00eaff;
+  transform: translate(30px, 40px);
 }
 
 /* ミッション画面へ進むボタン */
