@@ -489,7 +489,10 @@ button:active {
    Canvas花火アニメーション
 ========================= */
 
-#fireworksCanvas {
+/* 2種類の花火を重ねる */
+
+#fireworksCanvas,
+#fireworksCanvas2 {
   position: absolute;
 
   top: 0;

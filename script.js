@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  const canvas = document.getElementById("fireworksCanvas");
+  const canvas = document.getElementById("fireworksCanvas2");
 
   if (!canvas) return;
 
