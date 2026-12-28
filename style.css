@@ -405,11 +405,17 @@ button:active {
   height: 10px;
 
   background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.5),
-    #ffffff
-  );
+  90deg,
+  #ffffff 0%,
+  rgba(150, 230, 255, 0.9) 25%,
+  rgba(100, 200, 255, 0.5) 60%,
+  transparent 100%
+  clip-path: polygon(
+  0% 45%,
+  100% 0%,
+  100% 100%,
+  0% 55%
+);
 
   border-radius: 50%;
 
@@ -525,6 +531,120 @@ button:active {
 /* 動きを減らす設定への配慮 */
 @media (prefers-reduced-motion: reduce) {
   .fantasy-screen .shooting-star {
+    animation: none;
+    display: none;
+  }
+}
+
+/* =========================
+   回転しながら昇る光の扇
+========================= */
+
+.fantasy-screen .sparkle-fan {
+  position: absolute;
+
+  width: 160px;
+  height: 160px;
+
+  border-radius: 50%;
+
+  background: repeating-conic-gradient(
+  from 0deg,
+  rgba(255,255,255,0.95) 0deg 1deg,
+  rgba(255,215,100,0.95)
+  transparent 3deg 10deg
+);
+
+  -webkit-mask-image: radial-gradient(
+    circle,
+    transparent 0%,
+    black 35%,
+    black 75%,
+    transparent 100%
+  );
+
+  mask-image: radial-gradient(
+    circle,
+    transparent 0%,
+    black 35%,
+    black 75%,
+    transparent 100%
+  );
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+/* 1つ目の光の扇 */
+
+.fantasy-screen .fan1 {
+  left: 8%;
+  bottom: -100px;
+
+  animation: fanRise1 7s linear infinite;
+}
+
+/* 2つ目の光の扇 */
+
+.fantasy-screen .fan2 {
+  right: 5%;
+  bottom: -100px;
+
+  animation: fanRise2 9s linear infinite;
+  animation-delay: 3s;
+}
+
+/* 左側の光の扇 */
+
+@keyframes fanRise1 {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg) scale(0.5);
+  }
+
+  15% {
+    opacity: 0.9;
+  }
+
+  75% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-700px) rotate(720deg) scale(1.2);
+  }
+}
+
+/* 右側の光の扇 */
+
+@keyframes fanRise2 {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg) scale(0.4);
+  }
+
+  20% {
+    opacity: 0.8;
+  }
+
+  80% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-650px) rotate(-720deg) scale(1.1);
+  }
+}
+
+/* 動きを減らす設定への配慮 */
+
+@media (prefers-reduced-motion: reduce) {
+  .fantasy-screen .sparkle-fan {
     animation: none;
     display: none;
   }
