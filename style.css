@@ -486,119 +486,21 @@ button:active {
 }
 
 /* =========================
-   回転しながら昇る光の扇
+   Canvas花火アニメーション
 ========================= */
 
-/* 回転しながら昇る光の扇 */
-
-.fantasy-screen .sparkle-fan {
+#fireworksCanvas {
   position: absolute;
 
-  width: 220px;
-  height: 220px;
+  top: 0;
+  left: 0;
 
-  border-radius: 50%;
-
-  background: repeating-conic-gradient(
-    from 0deg,
-    #ffffff 0deg 2deg,
-    #ffe066 2deg 4deg,
-    transparent 4deg 10deg
-  );
-
-  -webkit-mask-image: radial-gradient(
-    circle,
-    transparent 0%,
-    black 20%,
-    black 80%,
-    transparent 100%
-  );
-
-  mask-image: radial-gradient(
-    circle,
-    transparent 0%,
-    black 20%,
-    black 80%,
-    transparent 100%
-  );
-
-  opacity: 0;
-
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
 
   z-index: 1;
 
-  filter: drop-shadow(0 0 8px #ffd700);
-}
+  pointer-events: none;
 
-/* 1つ目の光の扇 */
-
-.fantasy-screen .fan1 {
-  left: 5%;
-  bottom: 0px;
-
-  animation: fanRise1 7s linear infinite;
-}
-
-/* 2つ目の光の扇 */
-
-.fantasy-screen .fan2 {
-  right: 5%;
-  bottom: 0px;
-
-  animation: fanRise2 9s linear infinite;
-  animation-delay: 2s;
-}
-
-/* 左側の光の扇 */
-
-@keyframes fanRise1 {
-  0% {
-    opacity: 0;
-    transform: translateY(0) rotate(0deg) scale(0.6);
-  }
-
-  10% {
-    opacity: 1;
-  }
-
-  70% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-550px) rotate(720deg) scale(1);
-  }
-}
-
-/* 右側の光の扇 */
-
-@keyframes fanRise2 {
-  0% {
-    opacity: 0;
-    transform: translateY(0) rotate(0deg) scale(0.6);
-  }
-
-  10% {
-    opacity: 1;
-  }
-
-  70% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-500px) rotate(-720deg) scale(1);
-  }
-}
-
-/* 動きを減らす設定への配慮 */
-
-@media (prefers-reduced-motion: reduce) {
-  .fantasy-screen .sparkle-fan {
-    animation: none;
-    display: none;
-  }
+  border-radius: 24px;
 }
