@@ -374,25 +374,6 @@ button:active {
   }
 }
 
-/* ミッションが少し遅れて登場 */
-
-.fantasy-message {
-  animation: missionAppear 1.5s ease-out both;
-  animation-delay: 0.7s;
-}
-
-@keyframes missionAppear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* =========================
    Screen2：流れ星アニメーション
 ========================= */
@@ -431,39 +412,27 @@ button:active {
   pointer-events: none;
 }
 
-/* 1本目 */
+/* =========================
+   流れ星1本目
+========================= */
+
 .fantasy-screen .star1 {
   top: 12%;
   right: 5%;
-
-  transform: rotate(-35deg);
-
-  animation: shootingStar1 3s linear infinite;
+  animation: shootingStar1 8s linear infinite;
 }
 
-/* 2本目 */
+/* 流れ星2本目 */
+
 .fantasy-screen .star2 {
   top: 30%;
   right: 15%;
-
-  transform: rotate(-35deg);
-
-  animation: shootingStar2 1s linear infinite;
-  animation-delay: 10s;
+  animation: shootingStar2 10s linear infinite;
+  animation-delay: 2s;
 }
 
-/* 3本目 */
-.fantasy-screen .star2 {
-  top: 20%;
-  right: 10%;
+/* 1本目の移動 */
 
-  transform: rotate(-35deg);
-
-  animation: shootingStar2 1s linear infinite;
-  animation-delay: 8s;
-}
-
-/* 1本目の動き */
 @keyframes shootingStar1 {
   0%, 5% {
     opacity: 0;
@@ -476,7 +445,7 @@ button:active {
 
   18% {
     opacity: 0;
-    transform: translate(-120px, 50px) rotate(-35deg);
+    transform: translate(-220px, 150px) rotate(-35deg);
   }
 
   100% {
@@ -485,7 +454,8 @@ button:active {
   }
 }
 
-/* 2本目の動き */
+/* 2本目の移動 */
+
 @keyframes shootingStar2 {
   0%, 5% {
     opacity: 0;
@@ -503,29 +473,7 @@ button:active {
 
   100% {
     opacity: 0;
-    transform: translate(-100px, 100px) rotate(-35deg);
-  }
-}
-
-/* 3本目の動き */
-@keyframes shootingStar1 {
-  0%, 5% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(-35deg);
-  }
-
-  8% {
-    opacity: 1;
-  }
-
-  18% {
-    opacity: 0;
-    transform: translate(-250px, 50px) rotate(-35deg);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate(-200px, 150px) rotate(-35deg);
+    transform: translate(-180px, 120px) rotate(-35deg);
   }
 }
 
@@ -549,10 +497,10 @@ button:active {
 
   border-radius: 50%;
 
-  background: repeating-conic-gradient(
+ background: repeating-conic-gradient(
   from 0deg,
-  rgba(255,255,255,0.95) 0deg 1deg,
-  rgba(255,215,100,0.95)
+  rgba(255, 255, 255, 0.95) 0deg 1deg,
+  rgba(255, 215, 100, 0.95) 1deg 3deg,
   transparent 3deg 10deg
 );
 
