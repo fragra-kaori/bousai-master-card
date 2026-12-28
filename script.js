@@ -174,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // 約3秒ごとに打ち上げ
-    if (timestamp - lastLaunch > 4000) {
+    if (timestamp - lastLaunch > 2000) {
       launchRocket();
       lastLaunch = timestamp;
     }
