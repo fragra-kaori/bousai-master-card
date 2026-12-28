@@ -489,34 +489,36 @@ button:active {
    回転しながら昇る光の扇
 ========================= */
 
+/* 回転しながら昇る光の扇 */
+
 .fantasy-screen .sparkle-fan {
   position: absolute;
 
-  width: 160px;
-  height: 160px;
+  width: 220px;
+  height: 220px;
 
   border-radius: 50%;
 
- background: repeating-conic-gradient(
-  from 0deg,
-  rgba(255, 255, 255, 0.95) 0deg 1deg,
-  rgba(255, 215, 100, 0.95) 1deg 3deg,
-  transparent 3deg 10deg
-);
+  background: repeating-conic-gradient(
+    from 0deg,
+    #ffffff 0deg 2deg,
+    #ffe066 2deg 4deg,
+    transparent 4deg 10deg
+  );
 
   -webkit-mask-image: radial-gradient(
     circle,
     transparent 0%,
-    black 35%,
-    black 75%,
+    black 20%,
+    black 80%,
     transparent 100%
   );
 
   mask-image: radial-gradient(
     circle,
     transparent 0%,
-    black 35%,
-    black 75%,
+    black 20%,
+    black 80%,
     transparent 100%
   );
 
@@ -525,13 +527,15 @@ button:active {
   pointer-events: none;
 
   z-index: 1;
+
+  filter: drop-shadow(0 0 8px #ffd700);
 }
 
 /* 1つ目の光の扇 */
 
 .fantasy-screen .fan1 {
-  left: 8%;
-  bottom: -100px;
+  left: 5%;
+  bottom: 0px;
 
   animation: fanRise1 7s linear infinite;
 }
@@ -540,10 +544,10 @@ button:active {
 
 .fantasy-screen .fan2 {
   right: 5%;
-  bottom: -100px;
+  bottom: 0px;
 
   animation: fanRise2 9s linear infinite;
-  animation-delay: 3s;
+  animation-delay: 2s;
 }
 
 /* 左側の光の扇 */
@@ -551,20 +555,20 @@ button:active {
 @keyframes fanRise1 {
   0% {
     opacity: 0;
-    transform: translateY(0) rotate(0deg) scale(0.5);
+    transform: translateY(0) rotate(0deg) scale(0.6);
   }
 
-  15% {
-    opacity: 0.9;
+  10% {
+    opacity: 1;
   }
 
-  75% {
-    opacity: 0.8;
+  70% {
+    opacity: 1;
   }
 
   100% {
     opacity: 0;
-    transform: translateY(-700px) rotate(720deg) scale(1.2);
+    transform: translateY(-550px) rotate(720deg) scale(1);
   }
 }
 
@@ -573,20 +577,20 @@ button:active {
 @keyframes fanRise2 {
   0% {
     opacity: 0;
-    transform: translateY(0) rotate(0deg) scale(0.4);
+    transform: translateY(0) rotate(0deg) scale(0.6);
   }
 
-  20% {
-    opacity: 0.8;
+  10% {
+    opacity: 1;
   }
 
-  80% {
-    opacity: 0.7;
+  70% {
+    opacity: 1;
   }
 
   100% {
     opacity: 0;
-    transform: translateY(-650px) rotate(-720deg) scale(1.1);
+    transform: translateY(-500px) rotate(-720deg) scale(1);
   }
 }
 
