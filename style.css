@@ -410,6 +410,7 @@ button:active {
   rgba(150, 230, 255, 0.9) 25%,
   rgba(100, 200, 255, 0.5) 60%,
   transparent 100%
+  );
   clip-path: polygon(
   0% 45%,
   100% 0%,
