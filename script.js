@@ -173,8 +173,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // 約3秒ごとに打ち上げ
-    if (timestamp - lastLaunch > 2000) {
+    // 約5秒ごとに打ち上げ
+    if (timestamp - lastLaunch > 5000) {
       launchRocket();
       lastLaunch = timestamp;
     }
@@ -292,13 +292,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!ctx) return;
 
   const settings = {
-    interval: 2.6,
+    interval: 6.0,
     riseTime: 3.4,
     sway: 1.0,
     loopSize: 1.0,
     size: 1.0,
     duration: 3.0,
-    count: 230
+    count: 120
   };
 
   const TAU = Math.PI * 2;
