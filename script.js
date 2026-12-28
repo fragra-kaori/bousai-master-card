@@ -111,8 +111,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let particles = [];
   let rockets = [];
 
-  let animationId;
+  let animationId; null;
   let lastLaunch = 0;
+  let running = false
 
   const colors = [
     "#ffd700",
@@ -223,21 +224,58 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+        // アニメーションを継続
+    if (running) {
+      animationId = requestAnimationFrame(animate);
+    }
+
+  } // ← animate() の終了
+
+
+  // 花火①を開始
+  function startFireworks() {
+
+    if (running) return;
+
+    running = true;
+
+    resizeCanvas();
+
     animationId = requestAnimationFrame(animate);
   }
 
-  // Screen2が表示されたら開始
+
+  // 花火①を停止
+  function stopFireworks() {
+
+    running = false;
+
+    if (animationId !== null) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+
+    // 画面を透明に戻す
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+
+  // Screen1 → Screen2で開始
   document.getElementById("starButton")
-    .addEventListener("click", () => {
+    .addEventListener("click", startFireworks);
 
-      resizeCanvas();
 
-      if (!animationId) {
-        animationId = requestAnimationFrame(animate);
-      }
-    });
+  // Screen2 → Screen3で停止
+  document.getElementById("missionButton")
+    .addEventListener("click", stopFireworks);
 
-});
+
+  // もう一度見るときも停止
+  document.getElementById("restartButton")
+    .addEventListener("click", stopFireworks);
+
+
+}); // ← 花火①のDOMContentLoaded終了
 
 /* =========================
    Screen2専用 Canvas花火
@@ -569,8 +607,23 @@ document.addEventListener("DOMContentLoaded", () => {
     rafId = requestAnimationFrame(loop);
   }
 
+  function stop() {
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+
+  ctx.clearRect(0, 0, W, H);
+}
+
   document.getElementById("starButton")
     .addEventListener("click", start);
+
+  document.getElementById("missionButton")
+  .addEventListener("click", stop);
+
+ document.getElementById("restartButton")
+  .addEventListener("click", stop);
 
   window.addEventListener("resize", resize);
 });
